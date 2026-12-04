@@ -1150,7 +1150,8 @@ void GalaxyWnd::OnProcessEvents(Uint32 type)
 			break;
 
 		case SDLK_g:
-			_galaxy.SetRad(std::max(_galaxy.GetRad() - 1000, 0.0f));
+			// same lower limit as the "Galaxy radius" slider; the star distribution needs a radius > 0
+			_galaxy.SetRad(std::max(_galaxy.GetRad() - 1000, 1000.0f));
 			_renderUpdateHint |= ruhDENSITY_WAVES | ruhSTARS | ruhDUST;
 			break;
 

@@ -91,15 +91,11 @@ void Galaxy::InitStarsAndDust()
 	// 1.) Initialize the stars
 	//
 
-	CumulativeDistributionFunction cdf;
-	cdf.SetupRealistic(
-		1.0,				// maximum intensity
-		0.02,				// k (bulge)
-		_radGalaxy / 3.0f,	// disc scale length
-		_radCore,			// bulge radius
-		0,					// start  of the intnesity curve
-		_radFarField,		// end of the intensity curve
-		1000);				// number of supporting points
+	// Radial star distribution: sum of disk and bulge brightness
+	// over the whole radius range (see CumulativeDistributionFunction)
+	CumulativeDistributionFunction cdf(
+		_radGalaxy / 3.0f,	// disc scale length R_D
+		_radFarField);		// end of the intensity curve
 
 	for (int i = 0; i < _numStars; ++i)
 	{
@@ -441,6 +437,7 @@ void Galaxy::SetNumH2(int n)
 void Galaxy::SetRad(float rad)
 {
 	_radGalaxy = rad;
+	_radFarField = rad * 2;  // same rule as in Reset()
 	InitStarsAndDust();
 }
 

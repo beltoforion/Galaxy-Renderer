@@ -8,6 +8,18 @@ Copyright (C) 2009 - 2020 Ingo Berg
 History:
 --------
 
+Rev 2.1.2 2026-12-04
+--------------------
+Changes:
+   * star radii follow the surface brightness of figure 5.2 in the article:
+     sum of exponential disk and de Vaucouleurs bulge (R_e = 0.5 R_D,
+     I_e = 0.5 I_0) over the whole radius range, weighted with the light of
+     the ring R * I(R); the core radius no longer changes the star
+     distribution
+   * changing the galaxy radius (slider, keys T/G) also sets the far field
+     radius to twice the galaxy radius, as loading a preset does
+   * key G stops at a galaxy radius of 1000 pc, the lower limit of the slider
+
 Rev 2.1.1 2026-07-20
 --------------------
 Changes:
